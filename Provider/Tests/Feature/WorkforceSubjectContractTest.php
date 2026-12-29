@@ -20,7 +20,7 @@ test('a subject that names another provider does not resolve as a native record'
         externalReference: new ExternalReference(
             WorkforceResourceType::Company,
             'hr2000-company-1',
-            'hr2000.sbg',
+            'hr2000.example',
         ),
     ));
 
@@ -105,10 +105,10 @@ test('an external reference refuses an empty provider identity', function (): vo
 
 test('an external reference publishes the provider identity it was given', function (): void {
     $native = new ExternalReference(WorkforceResourceType::Company, 'c-1');
-    $foreign = new ExternalReference(WorkforceResourceType::Company, 'c-1', 'hr2000.sbg');
+    $foreign = new ExternalReference(WorkforceResourceType::Company, 'c-1', 'hr2000.example');
 
     expect($native->providerId)->toBe('blb-people')
         ->and($native->jsonSerialize()['provider_id'])->toBe('blb-people')
-        ->and($foreign->providerId)->toBe('hr2000.sbg')
-        ->and($foreign->jsonSerialize()['provider_id'])->toBe('hr2000.sbg');
+        ->and($foreign->providerId)->toBe('hr2000.example')
+        ->and($foreign->jsonSerialize()['provider_id'])->toBe('hr2000.example');
 });

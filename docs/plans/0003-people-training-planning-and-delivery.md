@@ -23,7 +23,7 @@ Training planning remains People business functionality. HR2000 need not supply 
 
 ## Standards Basis and Limits
 
-Use ISO 10015 as the principal competence/development design guide, ISO 9001 as the applicable QMS requirements baseline, and ISO 30422 as complementary learning/development guidance. Applicability to SBG must be confirmed with its QMS owner: its certified/target standards and editions have not been supplied.
+Use ISO 10015 as the principal competence/development design guide, ISO 9001 as the applicable QMS requirements baseline, and ISO 30422 as complementary learning/development guidance. Applicability to the adopter must be confirmed with its QMS owner: its certified/target standards and editions have not been supplied.
 
 | Reference | Intended use | Limits |
 |---|---|---|
@@ -32,7 +32,7 @@ Use ISO 10015 as the principal competence/development design guide, ISO 9001 as 
 | [ISO 30422:2022](https://www.iso.org/standard/76365.html) | Workplace learning for organizational and individual development | Administrative operations are outside its scope; do not cite it as authority for our approval/budget machinery |
 | [ISO/IAF competence auditing guidance](https://committee.iso.org/files/live/sites/tc176/files/PDF%20APG%20New%20Disclaimer%2012-2023/ISO-TC%20176-TF_APG-Competence.pdf) | Useful audit-oriented explanation of competence and evidence under ISO 9001 | Supporting guidance, not a substitute for the normative standard or certification assessment |
 
-References were checked in the preceding research on 2026-09-05. Full licensed standards have not been reviewed for a clause-by-clause implementation mapping. Before making conformity claims, obtain authorized copies, confirm current published editions/amendments and SBG's applicable certification basis, and have the QMS owner validate interpretation. Do not build against draft revisions as though already adopted, copy copyrighted standard text into code/docs, or call the software itself “ISO certified.”
+References were checked in the preceding research on 2026-09-05. Full licensed standards have not been reviewed for a clause-by-clause implementation mapping. Before making conformity claims, obtain authorized copies, confirm current published editions/amendments and the adopter's applicable certification basis, and have the QMS owner validate interpretation. Do not build against draft revisions as though already adopted, copy copyrighted standard text into code/docs, or call the software itself “ISO certified.”
 
 ### Traceability to establish
 
@@ -47,7 +47,7 @@ Each control needs a source classification: applicable normative requirement, gu
 | Retain evidence of competence | ISO 9001 clause 7.2 | Verified assessment/evidence links, with appropriate retention/access |
 | Participant feedback and staged workplace reviews | Workbook/company approach informed by learning guidance | Evaluation and effectiveness records; cadence is not claimed as universally ISO-mandated |
 
-Other sector/safety/environment standards may add applicable competence controls. Do not add speculative certification scope before SBG confirms it. Salary-linked progression is company policy handled in 0004, not an ISO-mandated reward system.
+Other sector/safety/environment standards may add applicable competence controls. Do not add speculative certification scope before the adopter confirms it. Salary-linked progression is company policy handled in 0004, not an ISO-mandated reward system.
 
 ## Ownership and Dependencies
 
@@ -119,7 +119,7 @@ Plan review shows planned versus delivered activities and people, unmet needs, c
 
 ### Validate requirements and standards applicability
 
-- [ ] Confirm SBG's applicable standards/editions, obtain authorized text and validate the control traceability with HR/QMS.
+- [ ] Confirm the adopter's applicable standards/editions, obtain authorized text and validate the control traceability with HR/QMS.
 - [ ] Audit existing request/event/budget work and identify actual reuse versus missing plan-level behavior.
 - [ ] Agree plan/revision/item, event and nomination interfaces with Skills, provider and migration owners.
 - [ ] Confirm approvers, amendment/urgent-training procedure and optional-budget semantics without inventing financial policy.

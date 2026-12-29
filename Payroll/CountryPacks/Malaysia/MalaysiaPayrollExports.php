@@ -39,7 +39,7 @@ class MalaysiaPayrollExports implements ProvidesPayrollExports
                 metadata: [
                     'status' => 'placeholder',
                     'not_bank_submittable' => true,
-                    'notes' => 'Internal review export until the SBG bank payment format is confirmed.',
+                    'notes' => 'Internal review export until the bank payment format is confirmed.',
                 ],
             ),
         ];

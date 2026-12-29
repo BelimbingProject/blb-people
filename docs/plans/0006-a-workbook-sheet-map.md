@@ -3,7 +3,7 @@
 **Status:** source analysis and proposed migration mapping — 2026-09-05.
 **Governing plan:** [0006 People data migration and workbook parity](0006-people-data-migration-and-workbook-parity.md).
 **Issue:** [People #126](https://github.com/BelimbingApp/blb-people/issues/126).
-**Source:** SBTG_Skill_Management_System.xlsx, SHA-256
+**Source:** the skill management workbook (kept outside this repository), SHA-256
 f6e4830398f4e52053d3df657bbdd6563acfb789467d469ec0b20907861e7e7a.
 
 Read-only enumeration confirms all 18 sheets, in workbook order below. Targets

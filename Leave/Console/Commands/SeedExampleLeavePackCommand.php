@@ -16,26 +16,25 @@ use Illuminate\Support\Facades\Schema;
 use Symfony\Component\Console\Attribute\AsCommand;
 
 /**
- * Seeds the SBG private-pack data derived from the HR2000 e-Leave reference
- * export (see docs/plans/people/sbg_leave_ref/). Non-statutory types (exam,
- * marriage, compassionate, time-slip, replacement variants, absent) live
- * here rather than in the Malaysia statutory pack. Annual-leave service
- * bands match SBG's actual configuration (AL-LOCAL 12/14/16/21; AL-FW 8/12/16).
+ * Seeds an example company leave pack. Non-statutory types (exam, marriage,
+ * compassionate, time-slip, replacement variants, absent) live here rather
+ * than in the Malaysia statutory pack. The annual-leave service bands are
+ * made-up examples (AL-LOCAL 10/13/15/18; AL-FW 8/12).
  *
  * Idempotent: re-running upserts by `(company_id, code)` and does not
  * duplicate rows.
  */
-#[AsCommand(name: 'blb:leave:seed-sbg-pack')]
-class SeedSbgLeavePackCommand extends TenantScopedCommand
+#[AsCommand(name: 'blb:leave:seed-example-pack')]
+class SeedExampleLeavePackCommand extends TenantScopedCommand
 {
     private const DEFAULT_EFFECTIVE_FROM = '2026-01-01';
 
-    protected $description = 'Seed SBG private leave-pack data (non-statutory types, AL bands, FM/FW/MM/SINGLE cohorts)';
+    protected $description = 'Seed an example leave pack (non-statutory types, AL bands, FM/FW/MM/SINGLE cohorts)';
 
-    protected $signature = 'blb:leave:seed-sbg-pack
+    protected $signature = 'blb:leave:seed-example-pack
                             {--company= : Target company ID (defaults to the first active company)}';
 
-    public const PACK_IDENTIFIER = 'kiatng/blb-sbg-leave';
+    public const PACK_IDENTIFIER = 'example/leave-pack';
 
     public const PACK_VERSION = '2026.dev';
 
@@ -47,12 +46,12 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
             : Company::query()->orderBy('id')->first();
 
         if ($company === null) {
-            $this->error('No companies found. Create a company before seeding the SBG leave pack.');
+            $this->error('No companies found. Create a company before seeding the example leave pack.');
 
             return self::FAILURE;
         }
 
-        $this->info(sprintf('Seeding SBG leave pack for company [%d] %s', $company->getKey(), $company->name ?? ''));
+        $this->info(sprintf('Seeding example leave pack for company [%d] %s', $company->getKey(), $company->name ?? ''));
 
         DB::transaction(function () use ($company): void {
             $types = $this->seedLeaveTypes($company->getKey());
@@ -61,7 +60,7 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
             $this->seedAssignments($company->getKey(), $types, $requestPolicies, $entitlementPolicies);
         });
 
-        $this->info('SBG leave pack seeded.');
+        $this->info('Example leave pack seeded.');
 
         return self::SUCCESS;
     }
@@ -136,7 +135,7 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
                         'company_id' => $companyId,
                         'payroll_pay_item_code' => LeaveType::PAYROLL_CODE_UNPAID_LEAVE,
                         'effective_to' => null,
-                        'metadata' => json_encode(['scenario' => 'sbg-leave-pack']),
+                        'metadata' => json_encode(['scenario' => 'example-leave-pack']),
                         'updated_at' => now(),
                         'created_at' => now(),
                     ],
@@ -208,8 +207,8 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
             $attrs = array_merge($defaults, $overrides);
             $attrs['company_id'] = $companyId;
             $attrs['leave_type_id'] = $type->getKey();
-            $attrs['code'] = 'sbg_'.$code.'_policy';
-            $attrs['name'] = $type->name.' Policy (SBG)';
+            $attrs['code'] = 'example_'.$code.'_policy';
+            $attrs['name'] = $type->name.' Policy (Example)';
 
             $out[$code] = LeaveRequestPolicy::query()->updateOrCreate(
                 ['company_id' => $companyId, 'code' => $attrs['code']],
@@ -229,23 +228,23 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
         $configs = [
             'al_local' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_ANNUAL,
-                'code' => 'sbg_al_local',
-                'name' => 'Annual Leave (Local) — SBG',
+                'code' => 'example_al_local',
+                'name' => 'Annual Leave (Local) — Example',
                 'eligibility_predicate' => ['citizenship_status' => 'local'],
-                'bring_forward_cap_days' => 7,
+                'bring_forward_cap_days' => 5,
                 'bring_forward_expiry_month' => 3,
                 'bring_forward_anchor' => LeaveEntitlementPolicy::ANCHOR_YEAR_START,
                 'bands' => [
-                    [1, 2, 12],
-                    [2, 4, 14],
-                    [4, 5, 16],
-                    [5, null, 21],
+                    [1, 2, 10],
+                    [2, 4, 13],
+                    [4, 5, 15],
+                    [5, null, 18],
                 ],
             ],
             'al_fw' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_ANNUAL,
-                'code' => 'sbg_al_fw',
-                'name' => 'Annual Leave (Foreign Worker) — SBG',
+                'code' => 'example_al_fw',
+                'name' => 'Annual Leave (Foreign Worker) — Example',
                 'eligibility_predicate' => ['citizenship_status' => 'foreign'],
                 'bring_forward_cap_days' => null,
                 'bands' => [
@@ -255,8 +254,8 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
             ],
             'mc' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_SICK,
-                'code' => 'sbg_mc',
-                'name' => 'Medical Leave — SBG',
+                'code' => 'example_mc',
+                'name' => 'Medical Leave — Example',
                 'bands' => [
                     [2, 5, 14],
                     [5, null, 22],
@@ -264,41 +263,41 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
             ],
             'hl' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_HOSPITALIZATION,
-                'code' => 'sbg_hl',
-                'name' => 'Hospitalization Leave — SBG',
+                'code' => 'example_hl',
+                'name' => 'Hospitalization Leave — Example',
                 'bands' => [[0, null, 60]],
             ],
             'mtl' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_MATERNITY,
-                'code' => 'sbg_mtl',
-                'name' => 'Maternity Leave — SBG',
+                'code' => 'example_mtl',
+                'name' => 'Maternity Leave — Example',
                 'eligibility_predicate' => ['gender' => 'female'],
                 'bands' => [[0, null, 98]],
             ],
             'ptl' => [
                 'leave_type' => MalaysiaStatutoryLeaveTypes::CODE_PATERNITY,
-                'code' => 'sbg_ptl',
-                'name' => 'Paternity Leave — SBG',
+                'code' => 'example_ptl',
+                'name' => 'Paternity Leave — Example',
                 'eligibility_predicate' => ['gender' => 'male', 'marital_status' => 'married'],
                 'bands' => [[0, null, 7]],
             ],
             'mrl' => [
                 'leave_type' => 'marriage_leave',
-                'code' => 'sbg_mrl',
-                'name' => 'Marriage Leave — SBG',
+                'code' => 'example_mrl',
+                'name' => 'Marriage Leave — Example',
                 'eligibility_predicate' => ['marital_status' => 'single'],
                 'bands' => [[0, null, 3]],
             ],
             'cl' => [
                 'leave_type' => 'compassionate_leave',
-                'code' => 'sbg_cl',
-                'name' => 'Compassionate Leave — SBG',
+                'code' => 'example_cl',
+                'name' => 'Compassionate Leave — Example',
                 'bands' => [[0, null, 3]],
             ],
             'exam' => [
                 'leave_type' => 'exam_leave',
-                'code' => 'sbg_exam',
-                'name' => 'Exam Leave — SBG',
+                'code' => 'example_exam',
+                'name' => 'Exam Leave — Example',
                 'bands' => [[0, null, 4]],
             ],
         ];
@@ -418,7 +417,7 @@ class SeedSbgLeavePackCommand extends TenantScopedCommand
                 }
 
                 LeaveAssignment::query()->updateOrCreate(
-                    ['company_id' => $companyId, 'code' => 'sbg_'.strtolower($cohort).'_'.$typeCode],
+                    ['company_id' => $companyId, 'code' => 'example_'.strtolower($cohort).'_'.$typeCode],
                     [
                         'name' => $cohort.' / '.$type->name,
                         'leave_type_id' => $type->getKey(),

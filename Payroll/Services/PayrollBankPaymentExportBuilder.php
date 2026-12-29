@@ -23,7 +23,7 @@ class PayrollBankPaymentExportBuilder
             'filename' => 'payroll-bank-payment-placeholder-'.$run->code.'.csv',
             'format' => 'csv',
             'status' => 'placeholder',
-            'description' => 'Internal review CSV only. Not a bank-submittable file until the SBG bank format is confirmed.',
+            'description' => 'Internal review CSV only. Not a bank-submittable file until the bank format is confirmed.',
             'headers' => $this->headers(),
             'rows' => $rows,
             'content' => $this->csv($rows),
@@ -77,7 +77,7 @@ class PayrollBankPaymentExportBuilder
             'currency' => $participant->currency,
             'status' => $hasBankDetails ? 'ready_for_mapping' : 'missing_bank_details',
             'notes' => $hasBankDetails
-                ? 'Map this row after SBG bank format is confirmed.'
+                ? 'Map this row after the bank format is confirmed.'
                 : 'Employee payroll_bank metadata is not configured.',
         ];
     }

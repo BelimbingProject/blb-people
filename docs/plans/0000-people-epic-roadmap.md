@@ -30,7 +30,7 @@ The owner's halt instruction was: “Make it comprehensive, I need to halt furth
 The CEO wrote to the HR manager:
 
 > Hi Khairul,
-> Please find attached the proposed SBTG Skill and Training Management System, which we intend to implement as the replacement for our existing training portal.
+> Please find attached the proposed [company] Skill and Training Management System, which we intend to implement as the replacement for our existing training portal.
 > The new system will manage skill requirements, staff assessments, training requests and records, post-training evaluations, effectiveness reviews and updated competency scores.
 > Please review it and propose the implementation and data-migration plan, starting with Production, Engineering, QAC/R&D, Planning and IT. HR will govern the system, while each HOD remains accountable for departmental skill requirements, assessments and improvement actions.
 > Thank you.
@@ -41,7 +41,7 @@ This establishes a replacement programme, including migration and governance, ra
 
 1. The original 0000 sequence described workbook-derived skills and training in People.
 2. The owner raised the need to keep sensitive HR administration separate from a general company installation. A server/client split was considered, then a provider-neutral connector.
-3. The 1000 sequence required native People and HR2000 adapters. SBG uses HR2000. Skills/training were moved conceptually into the connector because HR2000 did not supply the desired system. Existing issues and code reflect that decision.
+3. The 1000 sequence required native People and HR2000 adapters. The adopter uses HR2000. Skills/training were moved conceptually into the connector because HR2000 did not supply the desired system. Existing issues and code reflect that decision.
 4. The owner is now reconsidering that placement: employee self-service belongs in general Belimbing, restricted HR administration can run separately, and the business capability should be built coherently in People.
 5. The owner additionally clarified the purpose of the matrix: transparent employee progression tied to salary. Employees should know where they stand, what they can aim for, and what is required. HODs map skills to positions and incentives.
 
@@ -53,13 +53,13 @@ Confirmed: employee self-service; optional separate HR backend; native/third-par
 
 Recommended here, not yet ratified: People owns skills/training/progression; connector owns integration; one writer per capability and scope; HOD proposes incentive mappings while HR and an authorized compensation approver publish them; initial awards are reviewed rather than automatically changing pay; separate deployment uses the same business contracts as co-location.
 
-Unknown: SBG's exact HR2000 edition, interface rights and supported operations; the authorized compensation decision-maker; whether particular incentives are contractual entitlements; data residency/retention requirements; acceptable portal-operator trust; actual production deployment/data footprint; whether employees may see salary bands or exact incentive amounts. Do not fill these gaps with implementation defaults that create business commitments.
+Unknown: the adopter's exact HR2000 edition, interface rights and supported operations; the authorized compensation decision-maker; whether particular incentives are contractual entitlements; data residency/retention requirements; acceptable portal-operator trust; actual production deployment/data footprint; whether employees may see salary bands or exact incentive amounts. Do not fill these gaps with implementation defaults that create business commitments.
 
 ### Additional confirmed training requirement
 
 The owner subsequently clarified that training is based on ISO and requires an organizational/departmental training plan, approval of that plan, execution through in-house or external programmes, and optional financial budgeting. Requests, course catalogues and event records alone are insufficient. [0003](0003-people-training-planning-and-delivery.md) owns the full lifecycle and standards/control/evidence mapping.
 
-Use ISO 10015:2019 as primary development guidance, ISO 9001:2015 clause 7.2 as an applicable QMS competence baseline, and ISO 30422:2022 as complementary learning guidance, subject to licensed-text review and confirmation of SBG's applicable standards/editions. Exact plan periods, approval hierarchy, budget controls and review intervals are company controls, not blanket ISO mandates. The official sources and limits are in 0003. No ISO certification claim is made.
+Use ISO 10015:2019 as primary development guidance, ISO 9001:2015 clause 7.2 as an applicable QMS competence baseline, and ISO 30422:2022 as complementary learning guidance, subject to licensed-text review and confirmation of the adopter's applicable standards/editions. Exact plan periods, approval hierarchy, budget controls and review intervals are company controls, not blanket ISO mandates. The official sources and limits are in 0003. No ISO certification claim is made.
 
 ## Numbered Plan Index and Reading Order
 
