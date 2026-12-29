@@ -4,7 +4,7 @@ namespace App\Domains\People\Leave;
 
 use App\Domains\People\Leave\Console\Commands\CarryForwardCommand;
 use App\Domains\People\Leave\Console\Commands\ExpireReplacementCommand;
-use App\Domains\People\Leave\Console\Commands\SeedSbgLeavePackCommand;
+use App\Domains\People\Leave\Console\Commands\SeedExampleLeavePackCommand;
 use App\Domains\People\Leave\Contracts\RoutesLeaveApprovals;
 use App\Domains\People\Leave\CountryPacks\Malaysia\MalaysiaLeaveCountryPack;
 use App\Domains\People\Leave\Services\LeaveCountryPackRegistry;
@@ -32,7 +32,7 @@ class ServiceProvider extends BaseServiceProvider
             $this->commands([
                 CarryForwardCommand::class,
                 ExpireReplacementCommand::class,
-                SeedSbgLeavePackCommand::class,
+                SeedExampleLeavePackCommand::class,
             ]);
         }
     }

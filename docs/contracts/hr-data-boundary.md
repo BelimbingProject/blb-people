@@ -248,7 +248,7 @@ were *which platform company this workforce company belongs to*. Those coincide 
 a connection serves exactly one platform company.
 
 `provider_connections.company_id` is nullable specifically so that it need not — one
-HR2000 install serving five companies is the normal SBG shape, not an edge case. When the
+HR2000 install serving five companies is a normal group shape, not an edge case. When the
 connection is tenant-scoped the chain yields null, and the service correctly refuses to
 guess: an unattributable workforce company is offered to nobody.
 
@@ -297,7 +297,7 @@ HR integration, and this decision only handles one of them.
   Belimbing treats as one legal entity. Many workforce companies, one platform company.
   Allowed, and the reason the many-to-one direction is open.
 - **Provider coarser than platform.** HR2000 keeps one company record for the whole group,
-  and distinguishes SBG's five legal entities by branch, department or cost centre. One
+  and distinguishes the group's five legal entities by branch, department or cost centre. One
   workforce company would have to serve five platform companies — which is exactly the
   shape this decision refuses.
 

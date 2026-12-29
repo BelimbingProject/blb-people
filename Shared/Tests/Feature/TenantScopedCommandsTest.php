@@ -67,8 +67,8 @@ test('a command run with an unknown tenant exits non-zero with the base message'
 test('a writing command refused for tenancy leaves no side effect', function (): void {
     $before = LeaveType::query()->count();
 
-    // seed-sbg-pack writes leave types; without a tenant it must write none.
-    expect(Artisan::call('blb:leave:seed-sbg-pack'))->not->toBe(0)
+    // seed-example-pack writes leave types; without a tenant it must write none.
+    expect(Artisan::call('blb:leave:seed-example-pack'))->not->toBe(0)
         ->and(LeaveType::query()->count())->toBe($before);
 });
 

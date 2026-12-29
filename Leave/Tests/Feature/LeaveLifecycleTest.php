@@ -678,17 +678,17 @@ test('balance statement aggregates ledger entries per leave type', function (): 
         ->and($row->balance)->toBe(17.0);
 });
 
-test('seed-sbg-pack command is idempotent and creates the expected cohort assignments', function (): void {
+test('seed-example-pack command is idempotent and creates the expected cohort assignments', function (): void {
     $tenantId = (int) Company::query()->orderBy('id')->firstOrFail()->tenant_id;
-    $code = $this->artisan('blb:leave:seed-sbg-pack', ['--tenant' => $tenantId])->run();
+    $code = $this->artisan('blb:leave:seed-example-pack', ['--tenant' => $tenantId])->run();
     expect($code)->toBe(0);
     $firstRun = LeaveAssignment::query()->count();
 
-    $this->artisan('blb:leave:seed-sbg-pack', ['--tenant' => $tenantId])->run();
+    $this->artisan('blb:leave:seed-example-pack', ['--tenant' => $tenantId])->run();
     expect(LeaveAssignment::query()->count())->toBe($firstRun);
 
     $codes = LeaveAssignment::query()->pluck('code')->all();
-    foreach (['sbg_fm_', 'sbg_fw_', 'sbg_mm_', 'sbg_single_'] as $cohort) {
+    foreach (['example_fm_', 'example_fw_', 'example_mm_', 'example_single_'] as $cohort) {
         expect(collect($codes)->some(fn ($c) => str_starts_with($c, $cohort)))
             ->toBeTrue(sprintf('Expected at least one assignment for cohort prefix %s', $cohort));
     }

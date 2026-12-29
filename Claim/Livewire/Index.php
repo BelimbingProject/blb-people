@@ -393,7 +393,7 @@ class Index extends Component
         };
 
         $settingsSectionSubtitle = [
-            'categories' => __('Group claim types into SBG/iPayroll-compatible categories.'),
+            'categories' => __('Group claim types into iPayroll-compatible categories.'),
             'types' => __('Configure claim items, receipt/provider rules, payroll codes, and accounting mappings.'),
             'policies' => __('Configure effective-dated caps, thresholds, and approval profile selectors.'),
             'assignments' => __('Bind claim types and policies into employee-visible claim groups.'),
@@ -403,7 +403,7 @@ class Index extends Component
         $surfaceSubtitle = match ($this->surface) {
             'approvals' => __('Review submitted claims, inspect line evidence and risks, then approve or reject.'),
             'operations' => __('Search claim requests, monitor duplicate risks, and track payroll handoff readiness.'),
-            'settings' => $settingsSectionSubtitle[$this->tab] ?? __('Configure claim setup and SBG migration references.'),
+            'settings' => $settingsSectionSubtitle[$this->tab] ?? __('Configure claim setup and migration references.'),
             default => __('Submit reimbursement claims, track approval status, and review payroll handoff readiness.'),
         };
 

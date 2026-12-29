@@ -695,7 +695,7 @@ class Index extends Component
         };
 
         $settingsSectionSubtitle = [
-            'types' => __('Neutral leave-type catalog. Country packs and the SBG seeder layer statutory and company-specific types on top.'),
+            'types' => __('Neutral leave-type catalog. Country packs layer statutory and company-specific types on top.'),
             'policies' => __('Effective-dated entitlement bands and request-side rules (notice, attachments, day-counting).'),
             'assignments' => __('Bind employee cohorts to a (leave type, entitlement, request policy) triple.'),
             'balances' => __('Per-employee balance projected from the append-only ledger.'),

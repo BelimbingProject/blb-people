@@ -26,7 +26,7 @@ beforeEach(function (): void {
     $this->withoutVite();
 });
 
-function catalogPageCompanyEntity(int $tenantId, string $name = 'SBG Manufacturing', ?int $platformCompanyId = null): int
+function catalogPageCompanyEntity(int $tenantId, string $name = 'Acme Manufacturing', ?int $platformCompanyId = null): int
 {
     $company = $platformCompanyId === null
         ? Company::factory()->create(['tenant_id' => $tenantId, 'name' => $name, 'status' => 'active'])
@@ -212,7 +212,7 @@ test('HR can install the starter pack and administer the catalog end to end', fu
     catalogPageGrantHr($admin);
     $companyEntityId = catalogPageCompanyEntity(
         (int) app(TenantContext::class)->currentTenantId(),
-        'SBG Manufacturing',
+        'Acme Manufacturing',
         (int) $admin->company_id,
     );
 
@@ -318,7 +318,7 @@ test('a viewer can read the catalog but every manage action is refused', functio
     $admin = createAdminUser();
     catalogPageGrantHr($admin);
     $tenantId = (int) app(TenantContext::class)->currentTenantId();
-    $companyEntityId = catalogPageCompanyEntity($tenantId, 'SBG Manufacturing', (int) $admin->company_id);
+    $companyEntityId = catalogPageCompanyEntity($tenantId, 'Acme Manufacturing', (int) $admin->company_id);
     app(SkillCatalogDefaults::class)->install($companyEntityId);
 
     $viewer = catalogPageViewer((int) $admin->company_id);

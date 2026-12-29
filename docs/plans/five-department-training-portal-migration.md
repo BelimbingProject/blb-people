@@ -7,7 +7,7 @@
 
 ## Problem Essence
 
-SBTG needs to introduce the connector-owned Skill and Training Management System
+The adopter needs to introduce the connector-owned Skill and Training Management System
 to Production, Engineering, QAC/R&D, Planning, and IT. The earlier plan assumed a
 populated legacy training portal, but the owner confirmed that the portal is
 empty and unusable; treating it as a migration source would manufacture data,
@@ -55,7 +55,7 @@ records or writer. That creates ceremony with no protected data. The chosen
 direction starts clean and reopens migration work only if a real production
 source later appears.
 
-The SBTG workbook is still a governed starter-data source under #17. Import
+The skill workbook is still a governed starter-data source under #17. Import
 provenance, dry run, quarantine, atomic apply, and idempotency apply to that
 workbook because rows are actually written; they do not imply a portal cutover.
 

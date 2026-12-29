@@ -227,7 +227,7 @@ test('the page records, edits and signs through the store, and a HOD is refused 
 
     Livewire::actingAs($a['hr'])->test(Index::class)
         ->call('selectCompany', $a['companyId'])
-        ->set('sourceKey', 'workbook')->set('name', 'SBTG workbook')->set('kind', 'workbook')->set('format', 'xlsx')
+        ->set('sourceKey', 'workbook')->set('name', 'Acme workbook')->set('kind', 'workbook')->set('format', 'xlsx')
         ->set('ownerEmployeeEntityId', (string) $a['owner']->id)->set('estimatedVolume', '350')
         ->call('save')
         ->assertHasNoErrors();
@@ -237,13 +237,13 @@ test('the page records, edits and signs through the store, and a HOD is refused 
     Livewire::actingAs($a['hr'])->test(Index::class)
         ->call('edit', (int) $source->id)
         ->assertSet('editingId', (int) $source->id)
-        ->assertSet('name', 'SBTG workbook')
-        ->set('name', 'SBTG skills workbook')
+        ->assertSet('name', 'Acme workbook')
+        ->set('name', 'Acme skills workbook')
         ->call('save')
         ->assertHasNoErrors()
         ->call('cancelEdit')
         ->assertSet('editingId', null);
-    expect($source->fresh()->name)->toBe('SBTG skills workbook');
+    expect($source->fresh()->name)->toBe('Acme skills workbook');
 
     Livewire::actingAs($a['hr'])->test(Index::class)
         ->set('signNote.'.$source->id, 'Checked with the owner.')
